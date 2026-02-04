@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Machine</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <h1>ATM Machine</h1>
+
+  <form id="loginForm">
+    <input type="text" id="accountNumber" placeholder="Account Number" required/>
+    <input type="password" id="pin" placeholder="PIN" required/>
+    <button type="submit">Login</button>
+  </form>
+
+  <hr/>
+
+  <div id="atmActions" style="display: none;">
+    <button id="checkBalanceBtn">Check Balance</button>
+
+    <form id="depositForm">
+      <input type="number" id="depositAmount" placeholder="Deposit Amount"/>
+      <button type="submit">Deposit</button>
+    </form>
+
+    <form id="withdrawForm">
+      <input type="number" id="withdrawAmount" placeholder="Withdraw Amount"/>
+      <button type="submit">Withdraw</button>
+    </form>
+
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <p id="result"></p>
+
+  <script src="main.js"></script>
+</body>
+</html>
