@@ -1,38 +1,81 @@
-.App {
-  text-align: center;
+.login-page,
+.dashboard-page {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 24px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.login-title,
+.login-form,
+.dashboard-title,
+.balance-text,
+.amount-block,
+.action-row,
+.transactions-block,
+.logout-button {
+  opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.login-form,
+.form-field,
+.action-row {
+  display: grid;
+  gap: 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.login-form input,
+.amount-input {
+  width: 100%;
+  max-width: 340px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
 }
 
-.App-link {
-  color: #61dafb;
+.login-button,
+.action-button,
+.logout-button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.field-error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.notification-banner {
+  width: fit-content;
+  margin: 8px 0 16px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.action-row {
+  grid-template-columns: repeat(2, max-content);
+}
+
+.transaction-row {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-title,
+  .login-form,
+  .dashboard-title,
+  .balance-text,
+  .amount-block,
+  .action-row,
+  .transactions-block,
+  .logout-button {
+    opacity: 1;
+    transform: none;
   }
 }

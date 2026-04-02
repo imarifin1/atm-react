@@ -12,20 +12,58 @@
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "formik": "^2.4.9",
+    "jsonwebtoken": "^9.0.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-redux": "^9.2.0",
-    "react-router-dom": "^7.13.1",
+    "react-router": "^6.30.1",
+    "react-router-dom": "^6.30.1",
     "react-scripts": "5.0.1",
+    "react-motion": "^0.5.2",
     "redux": "^5.0.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
     "server": "node server/index.js",
+    "server:test": "node server/index.js",
     "start": "vite",
+    "start:test": "vite --host 0.0.0.0 --port 4173",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "react-scripts test"
+    "test": "react-scripts test --watchAll=false",
+    "test:coverage": "react-scripts test --coverage --watchAll=false",
+    "test:backend": "mocha \"server/**/*.test.js\" --exit",
+    "test:backend:coverage": "nyc mocha \"server/**/*.test.js\" --exit",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "start-server-and-test \"npm run server:test\" http://localhost:5000 \"npm run start:test\" http://localhost:4173 \"npm run cy:run\""
+  },
+  "nyc": {
+    "all": true,
+    "include": [
+      "server/**/*.js"
+    ],
+    "exclude": [
+      "server/**/*.test.js",
+      "server/index.js"
+    ],
+    "reporter": [
+      "text",
+      "html"
+    ]
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/step_definitions/**/*.{js,ts}"
+  },
+  "jest": {
+    "coveragePathIgnorePatterns": [
+      "src/app/store.js",
+      "src/index.jsx",
+      "src/socket.js",
+      "src/reportWebVitals.js"
+    ]
   },
   "eslintConfig": {
     "extends": [
@@ -46,7 +84,17 @@
     ]
   },
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^22.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.7",
     "@vitejs/plugin-react": "^5.1.4",
+    "axios-mock-adapter": "^2.1.0",
+    "chai": "^6.2.2",
+    "cypress": "^14.5.4",
+    "esbuild": "^0.25.9",
+    "mocha": "^11.7.5",
+    "nyc": "^18.0.0",
+    "start-server-and-test": "^2.1.2",
+    "supertest": "^7.2.2",
     "vite": "^7.3.1",
     "vite-plugin-pwa": "^1.2.0",
     "workbox-webpack-plugin": "^7.4.0"

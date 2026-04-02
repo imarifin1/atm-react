@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const savedAuth = JSON.parse(localStorage.getItem('auth'));
 
-const initialState = savedAuth || {
+const defaultLoggedOutState = {
   isAuthenticated: false,
   accountNumber: null,
   token: null,
@@ -10,21 +10,22 @@ const initialState = savedAuth || {
   transactions: []
 };
 
+const initialState = savedAuth || defaultLoggedOutState;
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
     loginSuccess: (state, action) => {
-      state.isAuthenticated = true;
-      state.accountNumber = action.payload.accountNumber;
-      state.token = action.payload.token;
-      state.balance = action.payload.balance;
-      state.transactions = action.payload.transactions;
+      Object.assign(state, {
+        ...action.payload,
+        isAuthenticated: true
+      });
 
       localStorage.setItem('auth', JSON.stringify(state));
     },
     logout: (state) => {
-      state = initialState;
+      Object.assign(state, defaultLoggedOutState);
 
       localStorage.removeItem('auth');
     },
